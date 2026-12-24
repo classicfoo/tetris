@@ -88,7 +88,10 @@ jobs:
           grep -q '^application-debuggable' <<< "$badging"
           "$apksigner" verify "$apk"
           signer=$("$apksigner" verify --print-certs "$apk" | sed -n 's/.*certificate SHA-256 digest: //p' | head -n 1)
-          [[ -n "$signer" ]]
+          [[ "$signer" == "c6e45f4c287447b8186add68b18a4891bf3a5ab6ed09181ca53f06c213088817" ]] || {
+            echo "Unexpected debug signing certificate: $signer" >&2
+            exit 1
+          }
 
           if [[ -z "$RELEASE_TAG" ]]; then
             : # Ordinary CI builds are artifacts only.
