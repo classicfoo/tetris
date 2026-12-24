@@ -21,6 +21,8 @@ An original, offline Android Tetris implementation built with Kotlin, AndroidX, 
 
 The debug APK is written to `app/build/outputs/apk/debug/app-debug.apk`.
 
+GitHub Actions builds and tests every push to `main` on a GitHub-hosted Android runner and uploads a signed APK artifact. Use the workflow’s **Run workflow** action for an artifact-only build, or push a matching `v<version>-debug.<n>` tag for a release. The workflow restores the existing signing identity from the repository’s Actions secret; it never generates a replacement key. Release publishing checks the previous APK signer and version before publishing.
+
 ## Install with Obtainium
 
 Add the public GitHub repository `https://github.com/classicfoo/tetris` to Obtainium. Releases contain debug APKs intended for personal installation and upgrade through the same package/signing identity.
